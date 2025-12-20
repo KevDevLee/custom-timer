@@ -244,8 +244,8 @@ const TimerModule = ({ allowCustom, defaultModeId }) => {
   }[phase]
 
   const audioCtxRef = useRef(null)
-  const prevPhaseRef = useRef(phase)
-  const [soundEnabled, setSoundEnabled] = useState(false)
+  const prevSecondsRef = useRef(secondsLeft)
+  const [soundEnabled, setSoundEnabled] = useState(true)
 
   const playTone = useCallback(
     (frequency) => {
@@ -272,45 +272,37 @@ const TimerModule = ({ allowCustom, defaultModeId }) => {
 
   useEffect(() => {
     if (!soundEnabled) {
-      prevPhaseRef.current = phase
+      prevSecondsRef.current = secondsLeft
       return
     }
-    if (prevPhaseRef.current !== phase) {
-      if (phase === 'work') {
-        playTone(520)
-      } else if (phase === 'rest') {
-        playTone(360)
-      } else if (phase === 'finished') {
-        playTone(640)
-      }
-    } else if (
+    const prevSeconds = prevSecondsRef.current
+    if (
       phase !== 'idle' &&
       phase !== 'finished' &&
       secondsLeft <= 3 &&
-      secondsLeft > 0
+      secondsLeft > 0 &&
+      secondsLeft !== prevSeconds
     ) {
-      playTone(720)
+      playTone(750)
+    } else if (
+      phase !== 'idle' &&
+      phase !== 'finished' &&
+      secondsLeft === 0 &&
+      prevSeconds !== 0
+    ) {
+      playTone(1020)
     }
-    prevPhaseRef.current = phase
-  }, [phase, secondsLeft, soundEnabled, playTone])
+    prevSecondsRef.current = secondsLeft
+  }, [secondsLeft, phase, soundEnabled, playTone])
 
   const toggleSound = () => {
-    if (!soundEnabled) {
-      try {
-        const AudioContext =
-          window.AudioContext || window.webkitAudioContext
-        if (!audioCtxRef.current) {
-          audioCtxRef.current = new AudioContext()
-        } else if (audioCtxRef.current.state === 'suspended') {
-          audioCtxRef.current.resume()
-        }
-        setSoundEnabled(true)
-      } catch {
-        setSoundEnabled(false)
-      }
-    } else {
-      setSoundEnabled(false)
+    if (!audioCtxRef.current) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext
+      audioCtxRef.current = new AudioContext()
+    } else if (audioCtxRef.current.state === 'suspended') {
+      audioCtxRef.current.resume()
     }
+    setSoundEnabled((prev) => !prev)
   }
 
   const primaryActionLabel = (() => {
@@ -328,6 +320,14 @@ const TimerModule = ({ allowCustom, defaultModeId }) => {
     if (!isRunning) {
       setIsRunning(true)
     }
+  }
+
+  const handleDisplayInteract = () => {
+    if (phase === 'idle' || phase === 'finished') {
+      startTimer()
+      return
+    }
+    setIsRunning((prev) => !prev)
   }
 
   const handleCustomChange = (field, value) => {
@@ -592,7 +592,18 @@ const TimerModule = ({ allowCustom, defaultModeId }) => {
             </button>
           </div>
 
-          <div className="timer-panel__display">
+          <div
+            className="timer-panel__display"
+            role="button"
+            tabIndex={0}
+            onClick={handleDisplayInteract}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault()
+                handleDisplayInteract()
+              }
+            }}
+          >
             <p className="timer-panel__phase-text">{phaseActionText}</p>
             <div
               className={`timer-panel__time ${
