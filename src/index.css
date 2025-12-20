@@ -3,14 +3,14 @@
     'Helvetica Neue', sans-serif;
   line-height: 1.6;
   font-weight: 400;
-  color: #f2f4ff;
-  background-color: #050810;
+  color: #e6ecff;
+  background-color: #02030b;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  --primary: #81a2ff;
-  --muted: rgba(242, 244, 255, 0.75);
+  --primary: #6d8cff;
+  --muted: rgba(230, 236, 255, 0.7);
 }
 
 *,
@@ -22,9 +22,10 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: radial-gradient(circle at 20% 20%, rgba(23, 36, 94, 0.7), transparent 45%),
-    radial-gradient(circle at 80% 0%, rgba(12, 52, 105, 0.4), transparent 40%),
-    #050810;
+  background: radial-gradient(circle at 20% 20%, rgba(8, 19, 57, 0.7), transparent 45%),
+    radial-gradient(circle at 80% 0%, rgba(2, 28, 70, 0.5), transparent 40%),
+    #02030b;
+  transition: background 0.4s ease;
 }
 
 #root {
@@ -33,4 +34,22 @@ body {
 
 p {
   margin: 0;
+}
+
+body[data-phase='work'] {
+  background: radial-gradient(circle at 20% 20%, rgba(11, 48, 26, 0.65), transparent 45%),
+    radial-gradient(circle at 80% 0%, rgba(5, 86, 42, 0.4), transparent 40%),
+    #051c0c;
+}
+
+body[data-phase='rest'] {
+  background: radial-gradient(circle at 20% 20%, rgba(60, 28, 9, 0.65), transparent 45%),
+    radial-gradient(circle at 80% 0%, rgba(105, 55, 10, 0.4), transparent 40%),
+    #2b0e02;
+}
+
+body[data-phase='paused'] {
+  background: radial-gradient(circle at 20% 20%, rgba(60, 8, 8, 0.65), transparent 45%),
+    radial-gradient(circle at 80% 0%, rgba(110, 15, 15, 0.4), transparent 40%),
+    #1f0303;
 }
