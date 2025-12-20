@@ -1,0 +1,15 @@
+{
+  "name": "Custom Timer",
+  "short_name": "Timer",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#02030b",
+  "theme_color": "#02030b",
+  "icons": [
+    {
+      "src": "/app-icon/icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
