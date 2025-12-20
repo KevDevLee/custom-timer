@@ -583,13 +583,6 @@ const TimerModule = ({ allowCustom, defaultModeId }) => {
                   Upcoming: {stageLabels.nextLabel}
                 </p>
               )}
-            <button
-              className="button button--ghost button--small timer-panel__sound"
-              type="button"
-              onClick={toggleSound}
-            >
-              {soundEnabled ? 'Sound aus' : 'Sound an'}
-            </button>
           </div>
 
           <div
@@ -652,24 +645,6 @@ const TimerModule = ({ allowCustom, defaultModeId }) => {
           )}
 
           <div className="timer-panel__controls">
-            <div className="timer-panel__controls-row">
-              <button
-                className="button button--primary"
-                type="button"
-                onClick={handlePrimaryAction}
-                disabled={!canStart || isRunning}
-              >
-                {primaryActionLabel}
-              </button>
-              <button
-                className="button"
-                type="button"
-                onClick={() => setIsRunning(false)}
-                disabled={!isRunning}
-              >
-                Pause
-              </button>
-            </div>
             <button
               className="button button--ghost timer-panel__reset"
               type="button"
@@ -813,6 +788,18 @@ const LandingPage = () => {
                 <Link to="/custom" onClick={() => setMenuOpen(false)}>
                   Custom Builder
                 </Link>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  className="overlay-links__button"
+                  onClick={() => {
+                    toggleSound()
+                    setMenuOpen(false)
+                  }}
+                >
+                  {soundEnabled ? 'Sound deaktivieren' : 'Sound aktivieren'}
+                </button>
               </li>
             </ul>
           </div>

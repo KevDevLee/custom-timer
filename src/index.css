@@ -37,19 +37,19 @@ p {
 }
 
 body[data-phase='work'] {
-  background: radial-gradient(circle at 20% 20%, rgba(11, 48, 26, 0.65), transparent 45%),
-    radial-gradient(circle at 80% 0%, rgba(5, 86, 42, 0.4), transparent 40%),
-    #051c0c;
+  background: radial-gradient(circle at 20% 20%, rgba(24, 82, 44, 0.55), transparent 45%),
+    radial-gradient(circle at 80% 0%, rgba(24, 136, 86, 0.35), transparent 40%),
+    #072c12;
 }
 
 body[data-phase='rest'] {
-  background: radial-gradient(circle at 20% 20%, rgba(60, 28, 9, 0.65), transparent 45%),
-    radial-gradient(circle at 80% 0%, rgba(105, 55, 10, 0.4), transparent 40%),
-    #2b0e02;
+  background: radial-gradient(circle at 20% 20%, rgba(118, 52, 12, 0.5), transparent 45%),
+    radial-gradient(circle at 80% 0%, rgba(201, 103, 21, 0.35), transparent 40%),
+    #4a1b05;
 }
 
 body[data-phase='paused'] {
-  background: radial-gradient(circle at 20% 20%, rgba(60, 8, 8, 0.65), transparent 45%),
-    radial-gradient(circle at 80% 0%, rgba(110, 15, 15, 0.4), transparent 40%),
-    #1f0303;
+  background: radial-gradient(circle at 20% 20%, rgba(122, 24, 24, 0.5), transparent 45%),
+    radial-gradient(circle at 80% 0%, rgba(190, 52, 52, 0.35), transparent 40%),
+    #3b0909;
 }

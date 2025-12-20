@@ -250,9 +250,23 @@
   transition: border-color 200ms ease, transform 200ms ease;
 }
 
-.overlay-links li a:hover {
+.overlay-links li a:hover,
+.overlay-links__button:hover {
   border-color: var(--primary);
   transform: translateX(4px);
+}
+
+.overlay-links__button {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(17, 25, 59, 0.8);
+  color: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 200ms ease, transform 200ms ease;
 }
 
 .burger {
@@ -555,10 +569,6 @@
   margin: 0.2rem 0 0;
   color: var(--primary);
   font-weight: 600;
-}
-
-.timer-panel__sound {
-  margin-top: 0.75rem;
 }
 
 .timer-panel__display {
